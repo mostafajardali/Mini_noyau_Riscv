@@ -1,8 +1,6 @@
 #include "platform.h"
 #include "stdint.h"
 
-#include "platform.h"
-#include "stdint.h"
 
 void init_uart() {
 
