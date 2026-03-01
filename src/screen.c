@@ -1,7 +1,7 @@
 #include "platform.h"
 #include <stdint.h>
 #include <string.h>
-
+#include "font.h"
 uint64_t init_ecran(void){
     uint32_t val;
     uint32_t* adresse;
@@ -59,9 +59,31 @@ void pixel(uint32_t x, uint32_t y, uint32_t couleur){
     (*display_base)[y][x]=couleur;
 }
     
-void ecrit_car(uint32_t lig, uint32_t col, char c){
-    
+
+   void ecrit_car(uint32_t lig, uint32_t col, char c)
+{
+    uint32_t x_base = col * 8;
+    uint32_t y_base = lig * 8;
+
+    for (uint32_t row = 0; row < 8; row++)
+    {
+        uint8_t line = font8x8_basic[(uint8_t)c][row];
+
+        for (uint32_t i = 0; i < 8; i++)
+        {
+            if (line & (1 << i))
+            {
+                pixel(x_base + i, y_base + row, 0x00FFFFFF);
+            }
+            else
+            {
+                pixel(x_base + i, y_base + row, 0x0);
+            }
+        }
+    }
 }
+    
+
 
 void efface_ecran(void){}
 
