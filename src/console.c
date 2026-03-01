@@ -1,5 +1,6 @@
 #include "platform.h"
 #include "stdint.h"
+#include "screen.h"
 
 
 void init_uart() {
@@ -34,5 +35,6 @@ void console_putbytes(const char *s, int len){
     for (int i = 0; i <len; i++)
     {
         traite_car_uart(s[i]);
+        traite_car(s[i]); 
     }
 }
