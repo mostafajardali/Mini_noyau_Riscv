@@ -53,10 +53,15 @@ uint64_t init_ecran(void){
     return 0;
     
 }
-
-void pixel(uint32_t x, uint32_t y, uint32_t couleur){}
-
-void ecrit_car(uint32_t lig, uint32_t col, char c){}
+static uint32_t (*const display_base)[DISPLAY_HEIGHT][DISPLAY_WIDTH] = (uint32_t (* const)[DISPLAY_HEIGHT][DISPLAY_WIDTH]) BOCHS_DISPLAY_BASE_ADDRESS;  
+void pixel(uint32_t x, uint32_t y, uint32_t couleur){
+    if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT) return;
+    (*display_base)[y][x]=couleur;
+}
+    
+void ecrit_car(uint32_t lig, uint32_t col, char c){
+    
+}
 
 void efface_ecran(void){}
 
