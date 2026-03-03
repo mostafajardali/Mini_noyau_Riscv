@@ -72,7 +72,7 @@ void pixel(uint32_t x, uint32_t y, uint32_t couleur){
 
         for (uint32_t i = 0; i < 8; i++)
         {
-            if (line & (1 << i))
+            if (line & (1 << (7-i)))
             {
                 pixel(x_base + i, y_base + row, 0x00FFFFFF);
             }
@@ -100,7 +100,7 @@ void efface_ecran(void)
 
 void place_curseur(uint32_t lig, uint32_t col)
 {
-     uint32_t x0 = curseur_col * 8;
+    uint32_t x0 = curseur_col * 8;
     uint32_t y  = curseur_lig * 8 + 7;   
 
       for (uint32_t i = 0; i < 8; i++) {
