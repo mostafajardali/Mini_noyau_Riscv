@@ -135,10 +135,11 @@ void defilement(void)
     }
 }
 void traite_car(char c){
-    if (c > 127) return;
-    if (c<127 && c>31)
+    unsigned char uc = (unsigned char)c;
+    if (uc > 127) return;
+    if (uc<127 && uc>31)
     {
-        ecrit_car(curseur_lig,curseur_col,c);
+        ecrit_car(curseur_lig,curseur_col,(char)uc);
         
         
         if (curseur_col==127){
@@ -155,7 +156,7 @@ void traite_car(char c){
         place_curseur(curseur_lig,curseur_col);
         return;
     }
-    switch (c)
+    switch (uc)
         {
         case 8 :
             if (curseur_col>0)
