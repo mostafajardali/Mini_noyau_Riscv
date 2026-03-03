@@ -83,11 +83,38 @@ void pixel(uint32_t x, uint32_t y, uint32_t couleur){
     }
 }
     
+static uint32_t curseur_lig = 0;
+static uint32_t curseur_col = 0;
 
+void efface_ecran(void)
+{
+    for (uint32_t y = 0; y < DISPLAY_HEIGHT; y++) {
+        for (uint32_t x = 0; x < DISPLAY_WIDTH; x++) {
+            (*display_base)[y][x] = 0x00000000; 
+        }
+    }
+    curseur_lig = 0;
+    curseur_col = 0;
+}
 
-void efface_ecran(void){}
+void place_curseur(uint32_t lig, uint32_t col)
+{
+     uint32_t x0 = curseur_col * 8;
+    uint32_t y  = curseur_lig * 8 + 7;   
 
-void place_curseur(uint32_t lig, uint32_t col){}
+      for (uint32_t i = 0; i < 8; i++) {
+        pixel(x0 + i, y, 0x00000000); 
+    }
+    curseur_lig = lig;
+    curseur_col = col;
+
+      x0 = curseur_col * 8;
+     y  = curseur_lig * 8 + 7;
+
+       for (uint32_t i = 0; i < 8; i++) {
+        pixel(x0 + i, y, 0x00FFFFFF); 
+    }
+}   
 
 void defilement(void){}
 
