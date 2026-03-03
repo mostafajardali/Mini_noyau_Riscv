@@ -166,7 +166,7 @@ void traite_car(char c){
             }
             
             break;
-        case 9 :
+        case 9 :{
           uint32_t next_tab = (curseur_col + 8) & ~7u;
             if ((next_tab>=128)){
                 curseur_lig++;
@@ -180,6 +180,7 @@ void traite_car(char c){
             }
              place_curseur(curseur_lig, curseur_col);
             break;
+        }
         case 10 :
             curseur_col=0;
             curseur_lig++;
