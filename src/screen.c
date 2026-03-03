@@ -153,7 +153,7 @@ void traite_car(char c){
                 curseur_lig++;
                 curseur_col=0;
             }else{
-                curseur_col+=next_tab;
+                curseur_col=next_tab;
             }
              place_curseur(curseur_lig, curseur_col);
             break;
