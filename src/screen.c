@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "font.h"
+#include "ctype.h"
 uint64_t init_ecran(void){
     uint32_t val;
     uint32_t* adresse;
@@ -93,7 +94,7 @@ void efface_ecran(void)
             (*display_base)[y][x] = 0x00000000; 
         }
     }
-    curseur_lig = 0;
+    curseur_lig = 1;
     curseur_col = 0;
 }
 
@@ -116,6 +117,55 @@ void place_curseur(uint32_t lig, uint32_t col)
     }
 }   
 
-void defilement(void){}
+void defilement(void){
 
-void traite_car(char c){}
+}
+
+void traite_car(char c){
+    if (c<127 && c>31)
+    {
+        ecrit_car(curseur_lig,curseur_col,c);
+        place_curseur(curseur_lig,curseur_col);
+        
+        if (curseur_col%128==0 && curseur_col!=0){
+            curseur_lig++;
+            curseur_col=0;
+        }else{
+            curseur_col++;
+        }
+    }else if(isspace(c)){
+        switch (c)
+        {
+        case 8 :
+            if (curseur_col>0)
+            {
+                curseur_col--;
+            }
+            
+            break;
+        case 9 :
+            if ((curseur_col>=120)){
+                curseur_lig++;
+                curseur_col=0;
+            }else{
+                curseur_col+=8;
+            }
+            break;
+        case 10 :
+            curseur_col=0;
+            curseur_lig++;
+            break;
+        case 12 :
+            efface_ecran();
+            break;
+        case 13 :
+            curseur_col=0;  
+            break;
+        default:
+            break;
+        }
+    }else{
+        return;
+    }
+    
+}
