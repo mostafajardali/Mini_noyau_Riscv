@@ -136,18 +136,20 @@ void defilement(void)
 }
 void traite_car(char c){
     unsigned char uc = (unsigned char)c;
+    uint32_t NB_COL = DISPLAY_WIDTH / 8;
+    uint32_t NB_LIG = DISPLAY_HEIGHT / 8;
     if (uc > 127) return;
     if (uc<127 && uc>31)
     {
         ecrit_car(curseur_lig,curseur_col,(char)uc);
         
         
-        if (curseur_col==127){
+        if (curseur_col>=NB_COL){
             curseur_col=0;
             curseur_lig++;
-            if (curseur_lig >= 96) {
+            if (curseur_lig >= NB_LIG) {
                 defilement();
-                curseur_lig = 95;
+                curseur_lig = NB_LIG-1;
             }
            
         }else{
@@ -174,9 +176,9 @@ void traite_car(char c){
             }else{
                 curseur_col=next_tab;
             }
-            if (curseur_lig >= 96) {
+            if (curseur_lig >= NB_LIG) {
                 defilement();
-                curseur_lig = 95;
+                curseur_lig = NB_LIG-1;
             }
              place_curseur(curseur_lig, curseur_col);
             break;
