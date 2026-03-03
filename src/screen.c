@@ -122,10 +122,11 @@ void defilement(void){
 }
 
 void traite_car(char c){
+    if (c > 127) return;
     if (c<127 && c>31)
     {
         ecrit_car(curseur_lig,curseur_col,c);
-        place_curseur(curseur_lig,curseur_col);
+        
         
         if (curseur_col%128==0 && curseur_col!=0){
             curseur_lig++;
@@ -133,39 +134,44 @@ void traite_car(char c){
         }else{
             curseur_col++;
         }
-    }else if(isspace(c)){
-        switch (c)
+        place_curseur(curseur_lig,curseur_col);
+        return;
+    }
+    switch (c)
         {
         case 8 :
             if (curseur_col>0)
             {
                 curseur_col--;
+                place_curseur(curseur_lig, curseur_col);
             }
             
             break;
         case 9 :
-            if ((curseur_col>=120)){
+          uint32_t next_tab = (curseur_col + 8) & ~7u;
+            if ((next_tab>=128)){
                 curseur_lig++;
                 curseur_col=0;
             }else{
-                curseur_col+=8;
+                curseur_col+=next_tab;
             }
+             place_curseur(curseur_lig, curseur_col);
             break;
         case 10 :
             curseur_col=0;
             curseur_lig++;
+            place_curseur(curseur_lig, curseur_col);
             break;
         case 12 :
             efface_ecran();
+            place_curseur(1, 0);
             break;
         case 13 :
             curseur_col=0;  
+            place_curseur(curseur_lig, curseur_col);
             break;
         default:
             break;
         }
-    }else{
-        return;
     }
     
-}
