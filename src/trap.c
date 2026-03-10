@@ -3,14 +3,16 @@
 #include "screen.h"
 #include <string.h>
 #include "trap.h"
+#include <stdio.h>
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
 #define IT_FREQ 10u
 uint64_t static ticks=0;
 void affiche_haut_droite(char*s){
     uint32_t l=(uint32_t)strlen(s);
-    uint32_t debut=NB_COL-l;
     if (l>NB_COL) l=NB_COL;
+    uint32_t debut=NB_COL-l;
+    
     for (uint32_t i = 0; i < l; i++)
     {
         ecrit_car(0,debut+i,s[i]);
@@ -32,7 +34,7 @@ void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
         uint64_t s=(uint64_t)(ticks/IT_FREQ)%60;
         uint64_t m = (ticks / IT_FREQ / 60) % 60;
         uint64_t h = (ticks / IT_FREQ / 3600);
-        sprintf(buffer,"%02u:%02u:%02u",h,m,s);
+        sprintf(buffer,"%02lu:%02lu:%02lu",h,m,s);
         affiche_haut_droite(buffer);
     }    
 }
@@ -53,5 +55,5 @@ void enable_timer(){
     __asm__ volatile("csrw mstatus, %0" :: "r"(x));
 }
 uint32_t nbr_secondes(){
-    return (uint64_t)(ticks / IT_FREQ);
+    return (uint32_t)(ticks / IT_FREQ);
 }
