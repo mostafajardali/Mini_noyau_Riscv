@@ -1,0 +1,1 @@
+extern void mon_traitant();
