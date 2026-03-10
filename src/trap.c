@@ -50,9 +50,9 @@ void enable_timer(){
     x|=1ULL<<7;
     __asm__("csrw mie,%0"::"r"(x));
 
-     __asm__ volatile("csrr %0, mstatus" : "=r"(x));
-    x |= 1ULL << 3;
-    __asm__ volatile("csrw mstatus, %0" :: "r"(x));
+    //  __asm__ volatile("csrr %0, mstatus" : "=r"(x));
+    // x |= 1ULL << 3;
+    // __asm__ volatile("csrw mstatus, %0" :: "r"(x));
 }
 uint32_t nbr_secondes(){
     return (uint32_t)(ticks / IT_FREQ);
