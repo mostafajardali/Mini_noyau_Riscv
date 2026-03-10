@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
-#define IT_FREQ 10u
+#define IT_FREQ 20u
 uint64_t static ticks=0;
 void affiche_haut_droite(char*s){
     uint32_t l=(uint32_t)strlen(s);
@@ -21,13 +21,15 @@ void affiche_haut_droite(char*s){
 
 void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
     
-   // uint64_t is_it=mcause>>63;
+   //x uint64_t is_it=mcause>>63;
     uint64_t cause= (mcause&0x7FFFFFFFFFFFFFFFULL);
     if ( cause==7)
     {
         uint64_t *c_t_cmp=(uint64_t*)CLINT_TIMER_CMP;
         uint64_t *c_t =(uint64_t*)  CLINT_TIMER;
-        *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
+        uint64_t delta = TIMER_FREQ / IT_FREQ;
+        *c_t_cmp+=delta;
+       // *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
         ticks++;
 
         char buffer[16];
@@ -44,8 +46,12 @@ void init_traitant(void traitant(void)){
 void enable_timer(){
      uint64_t *c_t_cmp=(uint64_t*)CLINT_TIMER_CMP;
     uint64_t *c_t =(uint64_t*)  CLINT_TIMER;
-    *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
-    uint64_t x;
+    uint64_t delta = TIMER_FREQ / IT_FREQ;
+
+    if (*c_t_cmp <= *c_t)
+        *c_t_cmp = *c_t + delta;
+    else
+        *c_t_cmp += delta;    uint64_t x;
     __asm__("csrr %0,mie": "=r"(x));
     x|=1ULL<<7;
     __asm__("csrw mie,%0"::"r"(x));
