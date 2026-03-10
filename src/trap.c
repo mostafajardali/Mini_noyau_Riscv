@@ -1,10 +1,12 @@
 #include "platform.h"
 #include "stdint.h"
 #include "screen.h"
-
+#include <string.h>
+#include "trap.h"
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
-
+#define IT_FREQ 10u
+uint64_t static ticks=0;
 void affiche_haut_droite(char*s){
     uint32_t l=(uint32_t)strlen(s);
     uint32_t debut=NB_COL-l;
@@ -16,12 +18,39 @@ void affiche_haut_droite(char*s){
 }
 
 void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
-    uint64_t mie1=mie|1<<7;
+    
     uint64_t is_it=mcause>>63;
-    uint64_t cause= (mcause&0x7fffffff);
+    uint64_t cause= (mcause&0x7FFFFFFFFFFFFFFFULL);
     if (is_it && cause==7)
     {
-        /* code */
-    }
-    
+        uint64_t *c_t_cmp=(uint64_t*)CLINT_TIMER_CMP;
+        uint64_t *c_t =(uint64_t*)  CLINT_TIMER;
+        *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
+        ticks++;
+
+        char buffer[16];
+        uint64_t s=(uint64_t)(ticks/IT_FREQ)%60;
+        uint64_t m = (ticks / IT_FREQ / 60) % 60;
+        uint64_t h = (ticks / IT_FREQ / 3600);
+        sprintf(buffer,"%02u:%02u:%02u",h,m,s);
+    }    
+}
+void init_traitant(void traitant(void)){
+    __asm__("csrw mtvec,%0"::"r"(traitant));
+}
+void enable_timer(){
+     uint64_t *c_t_cmp=(uint64_t*)CLINT_TIMER_CMP;
+    uint64_t *c_t =(uint64_t*)  CLINT_TIMER;
+    *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
+    uint64_t x;
+    __asm__("csrr %0,mie": "=r"(x));
+    x|=1<<7;
+    __asm__("csrw mie,%0"::"r"(x));
+
+     __asm__ volatile("csrr %0, mstatus" : "=r"(x));
+    x |= 1ULL << 3;
+    __asm__ volatile("csrw mstatus, %0" :: "r"(x));
+}
+uint32_t nbr_secondes(){
+    return (uint64_t)(ticks / IT_FREQ);
 }
