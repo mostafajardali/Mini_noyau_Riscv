@@ -33,6 +33,7 @@ void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
         uint64_t m = (ticks / IT_FREQ / 60) % 60;
         uint64_t h = (ticks / IT_FREQ / 3600);
         sprintf(buffer,"%02u:%02u:%02u",h,m,s);
+        affiche_haut_droite(buffer);
     }    
 }
 void init_traitant(void traitant(void)){
@@ -44,7 +45,7 @@ void enable_timer(){
     *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
     uint64_t x;
     __asm__("csrr %0,mie": "=r"(x));
-    x|=1<<7;
+    x|=1ULL<<7;
     __asm__("csrw mie,%0"::"r"(x));
 
      __asm__ volatile("csrr %0, mstatus" : "=r"(x));
