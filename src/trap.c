@@ -21,9 +21,9 @@ void affiche_haut_droite(char*s){
 
 void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
     
-    uint64_t is_it=mcause>>63;
+   // uint64_t is_it=mcause>>63;
     uint64_t cause= (mcause&0x7FFFFFFFFFFFFFFFULL);
-    if (is_it && cause==7)
+    if ( cause==7)
     {
         uint64_t *c_t_cmp=(uint64_t*)CLINT_TIMER_CMP;
         uint64_t *c_t =(uint64_t*)  CLINT_TIMER;
