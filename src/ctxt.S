@@ -41,8 +41,8 @@ ctx_sw :
     ld s10,14*8(a1)
     ld s11,15*8(a1)
     ld t0,16*8(a1)
-    csrw t0,mepc
+    csrw mepc,t0
     ld t0,16*8(a1)
-    csrw t0,mstatus
+    csrw mstatus,t0
     
 ret 
