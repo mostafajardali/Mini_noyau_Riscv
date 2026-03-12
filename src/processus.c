@@ -68,3 +68,22 @@ int64_t mon_pid(){
 char *mon_nom(){
     return active->nom;
 }
+void idle()
+{
+    for (int i = 0; i < 3; i++) {
+        printf("[idle] je tente de passer la main a proc1...\n");
+        ctx_sw(tab[0].registre, tab[1].registre);
+        printf("[idle] proc1 m'a redonne la main\n");
+    }
+    printf("[idle] je bloque le systeme\n");
+    hlt();
+}
+
+void proc1()
+{
+    for (;;) {
+        printf("[proc1] idle m'a donne la main\n");
+        printf("[proc1] je tente de lui la redonner...\n");
+        ctx_sw(tab[1].registre, tab[0].registre);
+    }
+}
