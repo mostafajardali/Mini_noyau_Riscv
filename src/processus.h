@@ -7,8 +7,15 @@
 
 
 
+/* fonctions de gestion des processus */
+void init_proc(void);
+int64_t cree_processus(void (*code)(), char *nom);
+void ordonnance(void);
 
-void init_proc();
+/* informations sur le processus courant */
+int64_t mon_pid(void);
+char *mon_nom(void);
+
 void ctx_sw(uint64_t* ancien,uint64_t *nouveau);
 
 #endif

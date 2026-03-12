@@ -47,11 +47,24 @@ int64_t cree_processus(void code(), char *nom){
     strcpy(tab[pid].nom, nom);
     tab[pid].etat_proc = ACTIVE;
     memset(tab[pid].registre, 0, sizeof(tab[pid].registre));
-    tab[pid].registre[1] = (uint64_t)(tab[pid].pile + TAILLE_PILE);
+    tab[pid].registre[1] = (uint64_t)&tab[pid].pile[TAILLE_PILE];
     tab[pid].registre[0]=(uint64_t)code;
     pid_suiv+=1;
     return pid;
 }
-void ordonnance(){
-    ctx_sw();
+void ordonnance() {
+    int ancien = active->pid;
+    int suivant = (ancien + 1) % pid_suiv;
+
+    tab[ancien].etat_proc = ACTIVE;
+    tab[suivant].etat_proc = ELU;
+    active = &tab[suivant];
+
+    ctx_sw(tab[ancien].registre, tab[suivant].registre);
+}
+int64_t mon_pid(){
+    return active->pid;
+}
+char *mon_nom(){
+    return active->nom;
 }
