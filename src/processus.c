@@ -52,38 +52,6 @@ int64_t cree_processus(void code(), char *nom){
     pid_suiv+=1;
     return pid;
 }
-void ordonnance() {
-    int ancien = active->pid;
-    int suivant = (ancien + 1) % pid_suiv;
-
-    tab[ancien].etat_proc = ACTIVE;
-    tab[suivant].etat_proc = ELU;
-    active = &tab[suivant];
-
-    ctx_sw(tab[ancien].registre, tab[suivant].registre);
-}
-int64_t mon_pid(){
-    return active->pid;
-}
-char *mon_nom(){
-    return active->nom;
-}
-void idle()
-{
-    for (int i = 0; i < 3; i++) {
-        printf("[idle] je tente de passer la main a proc1...\n");
-        ctx_sw(tab[0].registre, tab[1].registre);
-        printf("[idle] proc1 m'a redonne la main\n");
-    }
-    printf("[idle] je bloque le systeme\n");
-    hlt();
-}
-
-void proc1()
-{
-    for (;;) {
-        printf("[proc1] idle m'a donne la main\n");
-        printf("[proc1] je tente de lui la redonner...\n");
-        ctx_sw(tab[1].registre, tab[0].registre);
-    }
+void ordonnance(){
+    ctx_sw();
 }
