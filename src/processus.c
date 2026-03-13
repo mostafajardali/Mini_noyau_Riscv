@@ -55,3 +55,9 @@ int64_t cree_processus(void code(), char *nom){
 void ordonnance(){
     ctx_sw();
 }
+int64_t mon_pid(){
+    return active->pid;
+}
+int64_t *mon_nom(){
+    return active->nom;
+}
