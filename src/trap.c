@@ -4,6 +4,7 @@
 #include <string.h>
 #include "trap.h"
 #include <stdio.h>
+#include "processus.h"
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
 #define IT_FREQ 20u
@@ -38,6 +39,7 @@ void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
         uint64_t h = (ticks / IT_FREQ / 3600);
         sprintf(buffer,"%02lu:%02lu:%02lu",h,m,s);
         affiche_haut_droite(buffer);
+        ordonnance();
     }    
 }
 void init_traitant(void traitant(void)){

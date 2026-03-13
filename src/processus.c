@@ -65,6 +65,6 @@ void ordonnance(){
 int64_t mon_pid(){
     return active->pid;
 }
-int64_t *mon_nom(){
+char *mon_nom(){
     return active->nom;
 }
