@@ -1,8 +1,8 @@
 .section .text
-.globl traitant
+.globl mon_traitant 
 .align 2
 
-traitant:
+mon_traitant :
     # sauvegarder t0-t6 et a0-a7
     addi sp, sp, -17*8
 
@@ -17,7 +17,7 @@ traitant:
     sd a0,  7*8(sp)
     sd a1,  8*8(sp)
     sd a2,  9*8(sp)
-    sd a3, 10*8(sp)
+    sd a3, 10*8(sp) 
     sd a4, 11*8(sp)
     sd a5, 12*8(sp)
     sd a6, 13*8(sp)

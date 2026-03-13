@@ -30,7 +30,6 @@ void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
         uint64_t *c_t = (uint64_t*)CLINT_TIMER;
         uint64_t delta = TIMER_FREQ / IT_FREQ;
         *c_t_cmp = *c_t + delta;
-       // *c_t_cmp=(uint64_t)(*c_t+(TIMER_FREQ/IT_FREQ));
         ticks++;
 
         char buffer[32];

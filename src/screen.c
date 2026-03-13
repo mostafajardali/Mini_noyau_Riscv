@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "font.h"
-#include "ctype.h"
+
 
 /* --- Constantes utiles (sans changer ta méthode) --- */
 #define NB_COL  (DISPLAY_WIDTH / 8)
@@ -23,7 +23,7 @@ uint64_t init_ecran(void){
 
     for (uint32_t i = 0; i < 32; i++)
     {
-       adresse = (uint32_t*)(PCI_ECAM_BASE_ADDRESS + (i << 11));
+       adresse = (uint32_t*)((uintptr_t)PCI_ECAM_BASE_ADDRESS + (i << 11));
        val = *adresse;
        uint16_t venderid = val & 0xFFFF;
        uint16_t deviceid = (val >> 16) & 0xFFFF;
@@ -116,7 +116,7 @@ void efface_ecran(void)
     underline_saved = 0;
 }
 
-/* ✅ Fix minimal : restaurer la ligne de pixels sous le curseur */
+/*  Fix minimal : restaurer la ligne de pixels sous le curseur */
 void place_curseur(uint32_t lig, uint32_t col)
 {
     /* 1) Restaurer l'ancien underline (au lieu de mettre noir) */
