@@ -4,7 +4,7 @@
 #include <string.h>
 #include "trap.h"
 #include <stdio.h>
-
+#include "processus.h"
 #define MAX_PROC 10
 #define TAILLE_CHAINE 20
 #define TAILLE_PILE 4096
@@ -25,7 +25,6 @@ struct processus
 
 struct processus tab[MAX_PROC];
 static int pid_suiv ;
-static int pid_courant ;
 struct processus *active;
 
 void init_proc(){

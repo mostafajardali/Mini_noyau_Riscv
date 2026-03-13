@@ -21,14 +21,14 @@ uint32_t fact(uint32_t n)
 void idle()
 {
     for (;;) {
-        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        printf("[%s] pid = %li\n", mon_nom(), mon_pid());
         ordonnance();
     }
 }
 
 void proc1() {
     for (;;) {
-        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        printf("[%s] pid = %li\n", mon_nom(), mon_pid());
         ordonnance();
     }
 }
@@ -47,7 +47,7 @@ void kernel_start()
     printf("\f");
     init_traitant(mon_traitant);
     enable_timer();
-    enable_it();
+    //enable_it();
     init_proc();
     cree_processus(proc1,"proc1");
     idle();
