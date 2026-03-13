@@ -55,11 +55,12 @@ int64_t cree_processus(void code(), char *nom){
 void ordonnance(){
     
     int nouv=(active->pid+1)%pid_suiv;
-
-    ctx_sw(active->registre,tab[nouv].registre);
     active->etat_proc=ACTIVE;
+    
+    tab[nouv].etat_proc=ELU;
     active=&tab[nouv];
-    active->etat_proc=ELU;
+    ctx_sw(active->registre,tab[nouv].registre);
+
 }
 int64_t mon_pid(){
     return active->pid;
