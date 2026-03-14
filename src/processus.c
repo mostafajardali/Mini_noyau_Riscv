@@ -35,7 +35,6 @@ void init_proc(){
    tab[0].etat_proc=ELU;
     memset(tab[0].registre, 0, sizeof(tab[0].registre));
     active=&tab[0];
-   //pid_courant=0;
    pid_suiv=1;
 
 }
@@ -67,3 +66,22 @@ int64_t mon_pid(){
 char *mon_nom(){
     return active->nom;
 }
+void idle()
+{
+    for (;;) {
+        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        enable_it();
+        hlt();
+        disable_it();
+    }
+}
+
+void proc1() {
+    for (;;) {
+        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        enable_it();
+        hlt();
+        disable_it();
+    }
+}
+
