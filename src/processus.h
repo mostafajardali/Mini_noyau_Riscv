@@ -17,6 +17,9 @@ int64_t mon_pid(void);
 char *mon_nom(void);
 
 void ctx_sw(uint64_t* ancien,uint64_t *nouveau);
-
+void idle(); 
+void proc1() ;
+void proc2() ;
+void proc3() ;
 
 #endif
