@@ -84,4 +84,20 @@ void proc1() {
         disable_it();
     }
 }
+void proc2() {
+    for (;;) {
+        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        enable_it();
+        hlt();
+        disable_it();
+    }
+}
+void proc3() {
+    for (;;) {
+        printf("[%s] pid = %i\n", mon_nom(), mon_pid());
+        enable_it();
+        hlt();
+        disable_it();
+    }
+}
 

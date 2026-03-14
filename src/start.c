@@ -37,6 +37,10 @@ void kernel_start()
     enable_it();
     init_proc();
     cree_processus(proc1,"proc1");
+    cree_processus(proc2,"proc2");
+
+    cree_processus(proc3,"proc3");
+
     idle();
    // console_putbytes("Hello world\n", 12);
     /* on ne doit jamais sortir de kernel_start */
