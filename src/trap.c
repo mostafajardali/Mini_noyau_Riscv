@@ -8,7 +8,7 @@
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
 #define IT_FREQ 20u
-static uint64_t ticks=0;
+static volatile uint64_t ticks=0;
 void affiche_haut_droite(char*s){
     uint32_t l=(uint32_t)strlen(s);
     if (l>NB_COL) l=NB_COL;
@@ -39,6 +39,7 @@ void trap_handler(uint64_t mcause ,uint64_t mie, uint64_t mip){
         uint64_t h = (ticks / IT_FREQ / 3600);
         sprintf(buffer,"%02lu:%02lu:%02lu",h,m,s);
         affiche_haut_droite(buffer);
+        // printf("tick = %u\n", nbr_secondes());
         ordonnance();
     }    
 }

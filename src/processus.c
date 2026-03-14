@@ -55,47 +55,40 @@ int64_t cree_processus(void code(), char *nom){
     pid_suiv+=1;
     return pid;
 }
-void ordonnance(){
-    
+void ordonnance() {
+    int ancien = active->pid;
+    int nouv = -1;
 
-
-    int ancien=active->pid;
-
-    //int nouv=(ancien+1)%pid_suiv;
-    int nouv=-1;
-    for (int i = 0; i < pid_suiv; i++)
-    {
-        if (tab[i].etat_proc ==ENDORMI && nbr_secondes()>=tab[i].tmp_rev)
-        {
-            tab[i].etat_proc=ACTIVE;
+    for (int i = 0; i < pid_suiv; i++) {
+        if (tab[i].etat_proc == ENDORMI && nbr_secondes() >= tab[i].tmp_rev) {
+            tab[i].etat_proc = ACTIVE;
         }
     }
 
-    for (int i = 1; i <= pid_suiv; i++)
-    {
-        int pid=(ancien+i)%pid_suiv;
-        if (tab[pid].etat_proc==ACTIVE)
-        {
-            nouv=pid;
+    for (int i = 1; i <= pid_suiv; i++) {
+        int pid = (ancien + i) % pid_suiv;
+        if (tab[pid].etat_proc == ACTIVE) {
+            nouv = pid;
             break;
         }
     }
-    if (nouv==-1)
-    {
-        if (active->etat_proc==ELU)  return;
-        nouv=0;
+
+    if (nouv == -1) {
+        nouv = 0;
     }
-     if (ancien == nouv) return;
-    if (active->etat_proc == ELU) active->etat_proc = ACTIVE;
+
+    if (ancien == nouv) {
+        return;
+    }
+
+    if (tab[ancien].etat_proc == ELU) {
+        tab[ancien].etat_proc = ACTIVE;
+    }
 
     tab[nouv].etat_proc = ELU;
     active = &tab[nouv];
 
     ctx_sw(tab[ancien].registre, tab[nouv].registre);
-    
-   
-  
-    
 }
 int64_t mon_pid(){
     return active->pid;
