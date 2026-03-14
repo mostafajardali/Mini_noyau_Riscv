@@ -34,7 +34,7 @@ void kernel_start()
     printf("\f");
     init_traitant(mon_traitant);
     enable_timer();
-    enable_it();
+   // enable_it();
     init_proc();
     cree_processus(proc1,"proc1");
     cree_processus(proc2,"proc2");
