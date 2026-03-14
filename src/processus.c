@@ -5,6 +5,9 @@
 #include "trap.h"
 #include <stdio.h>
 #include "processus.h"
+
+
+#include <cpu.h>
 #define MAX_PROC 10
 #define TAILLE_CHAINE 20
 #define TAILLE_PILE 4096
