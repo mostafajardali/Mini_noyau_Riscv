@@ -15,7 +15,8 @@
 typedef enum{
     ELU =0,
     ACTIVE =1,
-    ENDORMI =2
+    ENDORMI =2,
+    MORT =3 
 }etat;
 
 struct processus
@@ -146,13 +147,14 @@ void idle()
 
 void proc1()
 {
-    for (;;) {
+    for (int32_t i = 0; i < 2; i++) {
         printf("[temps = %u] processus %s pid = %i\n",
                nbr_secondes(),
                mon_nom(),
                mon_pid());
         dors(2);
     }
+    fin_processus();
 }
 
 void proc2()
@@ -175,4 +177,8 @@ void proc3()
                mon_pid());
         dors(5);
     }
+}
+void fin_processus(){
+    active->etat_proc=MORT;
+    ordonnance();
 }
