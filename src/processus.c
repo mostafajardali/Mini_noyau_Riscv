@@ -44,17 +44,50 @@ void init_proc(){
    pid_suiv=1;
 
 }
-int64_t cree_processus(void code(), char *nom){
-    if (pid_suiv>=MAX_PROC) return -1;
-    int pid=pid_suiv;
-    tab[pid].pid=pid;
-    strcpy(tab[pid].nom, nom);
-    tab[pid].etat_proc = ACTIVE;
-    memset(tab[pid].registre, 0, sizeof(tab[pid].registre));
-    tab[pid].registre[1] = (uint64_t)&tab[pid].pile[TAILLE_PILE];
-    tab[pid].registre[0]=(uint64_t)code;
-    pid_suiv+=1;
-    return pid;
+// int64_t cree_processus(void code(), char *nom){
+//     if (pid_suiv>=MAX_PROC) return -1;
+//     int pid=pid_suiv;
+//     tab[pid].pid=pid;
+//     strcpy(tab[pid].nom, nom);
+//     tab[pid].etat_proc = ACTIVE;
+//     memset(tab[pid].registre, 0, sizeof(tab[pid].registre));
+//     tab[pid].registre[1] = (uint64_t)&tab[pid].pile[TAILLE_PILE];
+//     tab[pid].registre[0]=(uint64_t)code;
+//     pid_suiv+=1;
+//     return pid;
+// }
+
+int64_t cree_processus(void code(), char *nom)
+{
+    int64_t indice = -1;
+
+    for (int64_t i = 1; i < pid_suiv; i++) {
+        if (tab[i].etat_proc == MORT) {
+            indice = i;
+            break;
+        }
+    }
+
+    if (indice == -1) {
+        if (pid_suiv >= MAX_PROC) {
+            return -1;
+        }
+        indice = pid_suiv;
+        pid_suiv++;
+    }
+
+    tab[indice].pid = indice;
+    strcpy(tab[indice].nom, nom);
+    tab[indice].etat_proc = ACTIVE;
+    memset(tab[indice].registre, 0, sizeof(tab[indice].registre));
+
+    tab[indice].registre[0] = (uint64_t)proc_launcher;
+
+    tab[indice].registre[1] = (uint64_t)&tab[indice].pile[TAILLE_PILE];
+
+    tab[indice].registre[18] = (uint64_t)code;
+
+    return indice;
 }
 void ordonnance() {
     int ancien = active->pid;
