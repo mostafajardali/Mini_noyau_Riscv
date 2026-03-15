@@ -11,7 +11,7 @@
 #define MAX_PROC 10
 #define TAILLE_CHAINE 20
 #define TAILLE_PILE 4096
-#define NB_REGISTRES 18
+#define NB_REGISTRES 19
 typedef enum{
     ELU =0,
     ACTIVE =1,
@@ -52,14 +52,15 @@ int64_t cree_processus(void code(), char *nom){
     tab[pid].etat_proc = ACTIVE;
     memset(tab[pid].registre, 0, sizeof(tab[pid].registre));
     tab[pid].registre[1] = (uint64_t)&tab[pid].pile[TAILLE_PILE];
-    tab[pid].registre[0]=(uint64_t)code;
+    //tab[pid].registre[0]=(uint64_t)code;
+    tab[pid].registre[16]=(uint64_t)proc_launcher;
+    tab[pid].registre[18]=(uint64_t)code;
     pid_suiv+=1;
     return pid;
 }
 void ordonnance() {
     int ancien = active->pid;
     int nouv = -1;
-
     for (int i = 0; i < pid_suiv; i++) {
         if (tab[i].etat_proc == ENDORMI && nbr_secondes() >= tab[i].tmp_rev) {
             tab[i].etat_proc = ACTIVE;
@@ -182,3 +183,17 @@ void fin_processus(){
     active->etat_proc=MORT;
     ordonnance();
 }
+void proc_launcher(void proc()){
+    proc();
+    fin_processus();
+}
+
+#define NB_COL  (DISPLAY_WIDTH / 8)
+
+void affiche_etats(){
+      for (int i = 0; i < pid_suiv; i++)
+    {
+        ecrit_car(0,i,tab[i].etat_proc);
+    }
+}
+
