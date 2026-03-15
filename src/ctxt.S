@@ -2,6 +2,7 @@
 .globl ctx_sw  
 .align 2
 ctx_sw :
+    
     sd ra,0*8(a0)
     sd sp,1*8(a0)
     sd gp,2*8(a0)
@@ -22,7 +23,6 @@ ctx_sw :
     sd t0,16*8(a0)
     csrr t0,mstatus
     sd t0,17*8(a0)
-    sd a0,18*8(a0)
 
     ld ra,0*8(a1)
     ld sp,1*8(a1)
@@ -44,6 +44,5 @@ ctx_sw :
     csrw mepc,t0
     ld t0,17*8(a1)
     csrw mstatus,t0
-    ld a0,18*8(a1)
     
 ret 
