@@ -215,6 +215,10 @@ void fin_processus(){
     active->etat_proc=MORT;
     ordonnance();
 }
+void proc_launcher(void proc()){
+    proc();
+    fin_processus();
+}
 
 #define NB_COL  (DISPLAY_WIDTH / 8)
 
